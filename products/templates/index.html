@@ -1,6 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Custom Navbar</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* Navbar Styling */
+.custom-navbar {
+background: linear-gradient(90deg, #4e73df, #1cc88a);
+padding: 12px 20px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.custom-navbar .navbar-brand {
+font-weight: 700;
+font-size: 1.4rem;
+color: #ffffff !important;
+}
+.custom-navbar .nav-link {
+color: #ffffff !important;
+font-weight: 500;
+margin-right: 10px;
+transition: 0.3s;
+}
+.custom-navbar .nav-link:hover {
+color: #d1d1d1 !important;
+}
+.custom-navbar .dropdown-menu {
+border-radius: 10px;
+}
+.custom-navbar .btn-outline-success {
+border-color: #ffffff;
+color: #ffffff;
+}
+.custom-navbar .btn-outline-success:hover {
+background-color: #ffffff;
+color: #1cc88a;
+}
+</style>
     <meta charset="UTF-8">
     <title>Products</title>
     <!-- Bootstrap CSS -->
@@ -20,37 +57,70 @@
     </style>
 </head>
 <body>
+<nav class="navbar navbar-expand-lg custom-navbar">
+<div class="container-fluid">
+<a class="navbar-brand" href="#">Product</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<li class="nav-item">
+<a class="nav-link active" aria-current="page" href="#">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#">Link</a>
+</li>
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+        Adding
+      </a>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="{%url 'add_product' %}">Add Product</a></li>
+        <li><a class="dropdown-item" href="{% url 'add_supplier' %}">Add Supplier</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#">Add Category</a></li>
+      </ul>
+    </li>
+
+
+<li class="nav-item">
+<a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+</li>
+</ul>
+<form class="d-flex">
+<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+<button class="btn btn-outline-success" type="submit">Search</button>
+</form>
+</div>
+</div>
+</nav>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
 <div class = "container my-4">
-   <h1 class ="mb-8 text-center">Products</h1>
 
     <div class="row">
         <div class="col-3">
             <button type="button" class="list-group-item list-group-item-action active" aria-current="true">
-                The current button
+                Categories
             </button>
+            {% for item in categories %}
             <ol class="list-group list-group-numbered">
-              <li class="list-group-item d-flex justify-content-between align-items-start">
+              <li class="list-group-item d-flex justify-content-between ">
                 <div class="ms-2 me-auto">
-                  <div class="fw-bold">Subheading</div>
-                  Cras justo odio
+                  <div class="fw-bold"><a href="{% url 'category' item.pk %}">{{ item.category_name }}</a></div>
                 </div>
-                <span class="badge bg-primary rounded-pill">14</span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between align-items-start">
-                <div class="ms-2 me-auto">
-                  <div class="fw-bold">Subheading</div>
-                  Cras justo odio
-                </div>
-                <span class="badge bg-primary rounded-pill">14</span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between align-items-start">
-                <div class="ms-2 me-auto">
-                  <div class="fw-bold">Subheading</div>
-                  Cras justo odio
-                </div>
-                <span class="badge bg-primary rounded-pill">14</span>
+                  {% for i in news %}
+                <span class="badge bg-primary rounded-pill">salom</span>
+                  {% endfor %}
               </li>
             </ol>
+            {% endfor %}
         </div>
         <div class="col-9">
             <div class="row">
@@ -87,6 +157,38 @@
                 </div>
                 {% endfor %}
             </div>
+            {% for item in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-10">
+
+                        <!-- Rasm -->
+                        {% if item.photo %}
+                            <div class="product-img" style="background-image: url('{{ item.photo.url }}');"></div>
+                        {% else %}
+                            <div class="product-img" style="background-image: url('https://mdbcdn.b-cdn.net/img/new/standard/city/062.webp');"></div>
+                        {% endif %}
+
+                        <!-- Card Body -->
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.product_name }}</h5>
+                            <p class="card-text">{{ item.unit_price }} $</p>
+                        </div>
+
+                        <!-- List Group -->
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Units in stock: {{ item.units_in_stock }}</li>
+                            <li class="list-group-item">Quantity per unit: {{ item.quantity_per_unit }}</li>
+                            <li class="list-group-item">Reorder level: {{ item.reorder_level }}</li>
+                        </ul>
+
+                        <!-- Card Links -->
+                        <div class="card-body">
+                            <a href="#" class="card-link">Card link</a>
+                            <a href="#" class="card-link">Another link</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
         </div>
     </div>
 

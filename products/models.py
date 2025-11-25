@@ -8,9 +8,16 @@ class Categories(models.Model):
     created_ed = models.DateTimeField(auto_now_add=True)
     updated_ed = models.DateTimeField(auto_now=True)
 
+
+
     def __str__(self):
         return self.category_name
 
+
+    class Meta:
+        verbose_name = 'Category'
+        verbose_name_plural = 'Categories'
+        ordering = ['category_id']
 
 
 class Suppliers(models.Model):
@@ -29,8 +36,18 @@ class Suppliers(models.Model):
     created_ed = models.DateTimeField(auto_now_add=True)
     updated_ed = models.DateTimeField(auto_now=True)
 
+
+
     def __str__(self):
         return self.company_name
+
+    class Meta:
+        verbose_name = 'Supplier'
+        verbose_name_plural = 'Suppliers'
+        ordering = ['supplier_id']
+
+
+
 
 
 class Products(models.Model):
@@ -48,5 +65,11 @@ class Products(models.Model):
     updated_ed = models.DateTimeField(auto_now=True)
     photo = models.ImageField(upload_to='photos_products/', blank=True, null=True)
 
+
     def __str__(self):
         return self.product_name
+
+    class Meta:
+        verbose_name = 'Product'
+        verbose_name_plural = 'Products'
+        ordering = ['product_id']
